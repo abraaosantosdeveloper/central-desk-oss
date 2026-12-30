@@ -1,16 +1,73 @@
 # CentralDesk · front-end
 
-Sistema de chamados de suporte entre setores, de código aberto, desenvolvido por **Abraão Filipi dos Santos**. Este repositório contém as telas, escritas em HTML, CSS e JavaScript puros: não há framework nem etapa de compilação, e o que está em `public/` é o que o navegador recebe.
+Sistema de chamados de suporte entre setores, de código aberto, desenvolvido por **Abraão Filipi dos Santos**. Este repositório contém as telas, escritas em HTML, CSS e JavaScript puros: não há framework nem etapa de compilação, e os arquivos do repositório são o que o navegador recebe.
 
 A API (Node.js) fica em outro repositório, `central-desk-api-node`, onde estão o banco de dados, o envio de e-mails e a documentação completa dos endpoints.
 
+## Como rodar
+
+O front são só arquivos estáticos: não há instalação nem build. Você precisa da API ligada e de um servidor de arquivos, aqui o Live Server do VS Code.
+
+### 1. Ligue a API
+
+Na pasta `central-desk-api-node`, escolha uma das opções (a API precisa de Node.js; o front não).
+
+**Com o seu banco (local ou Railway),** depois de preparar o banco e preencher o `.env` como explica o README da API. No `.env`, use `FRONT_BASE_URL=http://127.0.0.1:5500`.
+
+```bash
+npm install
+npm run db:migrate   # só na primeira vez ou quando o banco mudar
+npm run dev
+```
+
+**Só para testar, sem instalar banco:**
+
+```bash
+npm install
+npm run dev:local    # o terminal mostra o login de teste e os códigos enviados
+```
+
+Nos dois casos a API fica em `http://localhost:8080`.
+
+### 2. Instale o Live Server
+
+No VS Code, abra **Extensões** (`Ctrl + Shift + X`), procure **Live Server** (de Ritwick Dey) e instale.
+
+### 3. Abra o site
+
+Abra a pasta `central-desk-front-end` no VS Code (**Arquivo > Abrir Pasta**) e clique em **Go Live**, no canto inferior direito. O site abre em `http://127.0.0.1:5500`. Se o botão não aparecer, feche e abra o VS Code.
+
+Não é preciso configurar nada: o `index.html` está na raiz e a tela atual vai depois do `#` (por exemplo, `/#/fila`), então atualizar a página funciona.
+
+### Se algo não funcionar
+
+| O que acontece | O que conferir |
+| --- | --- |
+| Aviso "Não foi possível falar com o servidor" | A API está ligada em `http://localhost:8080`? |
+| O login volta para a tela de entrada | O site e a API usam o mesmo nome: `127.0.0.1` nos dois, ou `localhost` nos dois |
+| Erro de CORS no console do navegador | O site está na porta 5500? Outra porta precisa entrar em `CORS_ORIGINS` na API |
+| Tela branca ou arquivos com erro 404 | A pasta aberta no VS Code é a própria `central-desk-front-end`, e não uma pasta acima dela? |
+| O link de um e-mail dá 404 no computador | O Live Server não conhece esse endereço. Coloque `#` antes do caminho: `/#/usuarios` |
+
+### Configuração (opcional)
+
+Em `localhost` ou `127.0.0.1`, o front chama a API na porta 8080 do mesmo endereço.
+
+`config.json`, editado à mão:
+
+| Chave | O que é |
+| --- | --- |
+| `supportTeamName` | Nome da equipe de atendimento; o mesmo do departamento no banco |
+| `emailPlaceholder` | Exemplo mostrado nos campos de e-mail |
+| `apiUrl` | Opcional. Endereço da API quando não for o padrão |
+
 ## Sumário
 
+- [Como rodar](#como-rodar)
 - [Requisitos](#requisitos)
 - [Perfis e permissões](#perfis-e-permissões)
 - [Regras de negócio](#regras-de-negócio)
 - [Regras de interface](#regras-de-interface)
-- [Começando](#começando)
 - [Publicação na Vercel](#publicação-na-vercel)
 - [Arquitetura](#arquitetura)
 - [API consumida](#api-consumida)
@@ -148,33 +205,6 @@ Valem para qualquer mudança neste projeto.
 | Recuperação de erros | Mensagem no campo com erro e "Tentar de novo" |
 | Ajuda e documentação | Ícone de ajuda em todas as telas com login |
 
-## Começando
-
-1. Suba a API (veja o README do `central-desk-api-node`). Ela precisa aceitar a origem `http://127.0.0.1:5500` (CORS).
-2. Abra esta pasta no VS Code, com a extensão **Live Server** instalada.
-3. Se ainda não existir, crie o arquivo `.vscode/settings.json` com o conteúdo abaixo. Ele aponta o Live Server para `public/` e devolve o `index.html` nos endereços das telas.
-4. Clique em **Go Live**. O site abre em `http://127.0.0.1:5500`.
-
-```json
-{
-  "liveServer.settings.root": "/public",
-  "liveServer.settings.file": "index.html",
-  "liveServer.settings.port": 5500
-}
-```
-
-Em `localhost` ou `127.0.0.1`, o front chama a API na porta 8080 do mesmo endereço. Para outra porta, informe `apiUrl` em `public/config.json` (e tire antes de publicar). Use o mesmo nome nos dois lados: `localhost` e `127.0.0.1` são sites diferentes para os cookies.
-
-### Configuração
-
-`public/config.json`, editado à mão:
-
-| Chave | O que é |
-| --- | --- |
-| `supportTeamName` | Nome da equipe de atendimento; o mesmo do departamento no banco |
-| `emailPlaceholder` | Exemplo mostrado nos campos de e-mail |
-| `apiUrl` | Opcional. Endereço da API quando não for o padrão |
-
 ## Publicação na Vercel
 
 1. Publique a API primeiro e copie o endereço dela.
@@ -189,7 +219,7 @@ Publicado, o navegador só fala com o endereço do front: o `vercel.json` repass
 
 Estes pontos dependem da Vercel e ainda não foram testados nela.
 
-- **Endereços das telas:** abra `/fila` direto e atualize a página. Deve abrir a tela, e não um erro 404.
+- **Endereços das telas:** abra `/#/fila` e atualize a página; abra também `/usuarios` (é o link do e-mail de conta bloqueada), que deve virar `/#/usuarios`.
 - **Cabeçalhos de segurança:** nas ferramentas do navegador, aba Rede, a página deve responder com `Content-Security-Policy`.
 - **Login e renovação da sessão:** entre, espere mais de 15 minutos e continue usando. Se cair no login, os cookies de `/auth` não estão voltando.
 - **Limite de tentativas por IP:** como a API fica atrás do repasse, ela pode enxergar o IP da Vercel em vez do IP de quem acessa. Confira no log da API.
@@ -198,19 +228,18 @@ Estes pontos dependem da Vercel e ainda não foram testados nela.
 ## Arquitetura
 
 ```
-public/
-  index.html       página única
-  config.json      configuração das telas
-  css/             tokens, base, componentes e telas
-  js/
-    main.js        carrega a configuração e inicia o App
-    app.js         monta os serviços, protege as rotas e troca as telas
-    core/          utilidades sem estado (DOM, datas, validação, regras, ícones)
-    api/           HttpClient (rede, renovação de sessão, erros) e um objeto por área da API
-    services/      sessão, catálogos, consulta periódica e notificações
-    ui/            componentes reutilizáveis (janela, formulário, tabela, filtros, busca…)
-    views/         uma classe por tela
-    router/        endereços e permissões
+index.html       página única
+config.json      configuração das telas
+css/             tokens, base, componentes e telas
+js/
+  main.js        carrega a configuração e inicia o App
+  app.js         monta os serviços, protege as rotas e troca as telas
+  core/          utilidades sem estado (DOM, datas, validação, regras, ícones)
+  api/           HttpClient (rede, renovação de sessão, erros) e um objeto por área da API
+  services/      sessão, catálogos, consulta periódica e notificações
+  ui/            componentes reutilizáveis (janela, formulário, tabela, filtros, busca…)
+  views/         uma classe por tela
+  router/        endereços e permissões
 ```
 
 Os pontos principais:
@@ -229,6 +258,8 @@ Os pontos principais:
 - O painel ao vivo busca o resumo a cada minuto e refaz os detalhes quando os totais mudam, ou a cada 5 minutos.
 
 ### Endereços
+
+No navegador, a tela vai depois do `#`: `/fila` é aberta em `/#/fila`.
 
 | Endereço | Tela | Quem acessa |
 | --- | --- | --- |
@@ -292,7 +323,7 @@ Os erros seguem o formato `problem+json`: `detail` vira a mensagem da tela, `err
 
 ### Criando uma tela
 
-1. Crie a classe em `public/js/views/`, estendendo `View`.
+1. Crie a classe em `js/views/`, estendendo `View`.
 2. Use `this.header()`, `this.region()` e `this.live()`.
 3. Acrescente a rota em `router/routes.js` e, se for o caso, o item de menu em `ui/Shell.js`.
 4. Reaproveite os componentes de `ui/` antes de criar outro.

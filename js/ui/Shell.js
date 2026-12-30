@@ -27,7 +27,10 @@ export class Shell {
     medium.addEventListener('change', close)
 
     this.element = el('div', { class: 'shell' },
-      el('a', { class: 'skip', href: '#conteudo', 'data-native': true }, 'Pular para o conteúdo'),
+      el('a', { class: 'skip', href: '#conteudo', onclick: (event) => {
+        event.preventDefault()
+        this.outlet.focus()
+      } }, 'Pular para o conteúdo'),
       el('aside', { class: 'shell__sidebar' }, brand(), this.#side),
       el('div', { class: 'shell__column' },
         el('header', { class: 'shell__header' }, brand(), el('span', { class: 'shell__spacer' }), this.#bell, iconButton('help', 'Ajuda', () => openHelp(context.session))),

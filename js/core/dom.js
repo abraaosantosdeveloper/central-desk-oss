@@ -19,6 +19,8 @@ export function el(tag, attrs = {}, ...children) {
     if (name.startsWith('on')) element.addEventListener(name.slice(2), value)
     // Pelo CSSOM, e não por atributo, para a CSP não precisar liberar estilo inline
     else if (name === 'style') element.style.cssText = value
+    // Endereços de tela ('/fila') viram '#/fila', inclusive para abrir em outra aba
+    else if (name === 'href' && String(value).startsWith('/')) element.setAttribute(name, `#${value}`)
     else element.setAttribute(name, value === true ? '' : String(value))
   }
   append(element, ...children)
