@@ -1,0 +1,27 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "",
+  "installCommand": "",
+  "outputDirectory": "public",
+  "routes": [
+    {
+      "src": "/(api|auth)/(.*)",
+      "headers": { "x-vercel-enable-rewrite-caching": "0" },
+      "continue": true
+    },
+    { "src": "/api/(.*)", "dest": "${API_URL}/$1", "env": ["API_URL"] },
+    { "src": "/auth/(.*)", "dest": "${API_URL}/auth/$1", "env": ["API_URL"] }
+  ],
+  "rewrites": [{ "source": "/((?!api/|auth/).*)", "destination": "/index.html" }],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "same-origin" }
+      ]
+    }
+  ]
+}
