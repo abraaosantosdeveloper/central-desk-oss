@@ -60,7 +60,7 @@ A API (Node.js) fica em outro repositório, `central-desk-api-node`, onde estão
 
 - A API rodando (por padrão na porta 8080).
 - Um servidor de arquivos estáticos. No computador, a extensão **Live Server** do VS Code.
-- Não há instalação de pacotes nem compilação. Node.js só é necessário para as verificações opcionais de código.
+- Não há instalação de pacotes nem compilação.
 
 ## Perfis e permissões
 
@@ -175,17 +175,6 @@ Em `localhost` ou `127.0.0.1`, o front chama a API na porta 8080 do mesmo endere
 | `emailPlaceholder` | Exemplo mostrado nos campos de e-mail |
 | `apiUrl` | Opcional. Endereço da API quando não for o padrão |
 
-### Verificações de código (opcional)
-
-Precisa de Node.js 20 ou mais novo. Nada disso é usado para rodar ou publicar.
-
-```bash
-cd tools
-npm install
-npm run lint        # ESLint: sem ponto e vírgula, aspas simples
-npm run typecheck   # confere o JavaScript com o TypeScript
-```
-
 ## Publicação na Vercel
 
 1. Publique a API primeiro e copie o endereço dela.
@@ -222,7 +211,6 @@ public/
     ui/            componentes reutilizáveis (janela, formulário, tabela, filtros, busca…)
     views/         uma classe por tela
     router/        endereços e permissões
-tools/             verificações de código, opcionais
 ```
 
 Os pontos principais:
@@ -296,7 +284,7 @@ Os erros seguem o formato `problem+json`: `detail` vira a mensagem da tela, `err
 ### Padrões de código
 
 - SOLID e orientação a objetos; uma responsabilidade por classe.
-- ESLint sem ponto e vírgula e com aspas simples.
+- JavaScript sem ponto e vírgula e com aspas simples.
 - `// @ts-check` e comentários JSDoc onde o tipo ajuda. Comentários explicam o motivo, não o óbvio.
 - Nomes de código em inglês; textos das telas e comentários em português.
 - Cores, medidas e tempos vêm de `css/tokens.css`.
@@ -310,12 +298,6 @@ Os erros seguem o formato `problem+json`: `detail` vira a mensagem da tela, `err
 4. Reaproveite os componentes de `ui/` antes de criar outro.
 
 ### Antes de abrir o pull request
-
-```bash
-cd tools
-npm run lint
-npm run typecheck
-```
 
 Este repositório ainda não tem testes automatizados. Confira à mão:
 
